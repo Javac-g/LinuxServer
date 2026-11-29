@@ -2197,6 +2197,26 @@ The first real implementation sequence should be:
 
 # 15. Progress Log
 
+## 2026-11-29 — First Level 0 lessons and labs created
+
+### Implemented
+
+- Added `docs/theory/00-01-terminal-shell-paths.md`.
+- Added `docs/labs/00-01-navigation.md`.
+- Added `docs/theory/00-02-files-nano.md`.
+- Added `docs/labs/00-02-files-nano.md`.
+- Lesson 00-01 teaches terminal vs shell, prompt anatomy, command/options/arguments, Windows-to-Linux paths, absolute/relative paths, `/`, `~`, `.`, `..`, `pwd`, `ls`, `cd`, Tab completion, history, `man`, and `--help`.
+- Lab 00-01 creates the first `~/linux-training/` workspace and verifies navigation skills through an independent challenge.
+- Lesson 00-02 teaches files/directories, extensions, `touch`, `mkdir`, `cat`, `less`, Nano, `cp`, `mv`, `rm`, `file`, and `stat`.
+- Lab 00-02 provides safe file-management and Nano exercises with a final verification challenge.
+- Course entry points are linked from README.
+
+### Implementing next
+
+Finish Lesson/Lab 00-01 first. Only then proceed to Lesson/Lab 00-02.
+
+---
+
 ## 2026-11-29 — Curriculum updated for absolute beginner starting point
 
 ### Implemented
@@ -2214,7 +2234,14 @@ The first real implementation sequence should be:
 
 ### Implementing next
 
-Begin Level 0 on the DigitalOcean Ubuntu 24.04 lab and practice terminal navigation, file operations, Nano, help systems, and basic text processing before proceeding to the existing server-administration curriculum.
+Complete the newly created Level 0 course modules in order:
+
+1. `docs/theory/00-01-terminal-shell-paths.md`
+2. `docs/labs/00-01-navigation.md`
+3. `docs/theory/00-02-files-nano.md`
+4. `docs/labs/00-02-files-nano.md`
+
+Do not proceed to later Linux administration until the verification challenges can be completed with minimal help.
 
 ---
 
