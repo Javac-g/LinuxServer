@@ -185,6 +185,503 @@ The project log remains the source of truth for cumulative progress and decision
 
 # 6. Full Curriculum
 
+
+## Level 0 — Absolute Linux Fundamentals (Mandatory Prerequisite)
+
+This level assumes **zero prior Linux knowledge**. The learner has long-term Windows experience but should not be expected to know Linux terminal conventions, shell syntax, filesystem layout, editors, command options, pipes, redirection, or basic text-processing tools.
+
+Do not proceed to Level 1 until the learner can independently perform the core tasks below.
+
+### Windows-to-Linux orientation
+
+Understand the conceptual differences and common mappings:
+
+```text
+Windows                         Linux
+-------------------------------------------------
+C:\Users\Name\...              /home/name/...
+dir                             ls
+cls                             clear
+copy                            cp
+move                            mv
+del                             rm
+type file.txt                   cat file.txt
+Notepad                         nano
+Task Manager                    ps / top / htop
+Services                        systemctl
+Event Viewer                    journalctl
+ipconfig                        ip addr
+netstat                         ss
+Administrator                   root / sudo
+```
+
+Important differences:
+
+- Linux paths use `/`, not `\`.
+- Linux filenames are normally case-sensitive.
+- `file.txt`, `File.txt`, and `FILE.txt` can be different files.
+- There are no Windows-style drive letters in normal Linux filesystem navigation.
+- The root of the filesystem is `/`.
+- A user's home directory is commonly represented by `~`.
+
+### Terminal and shell basics
+
+Understand:
+
+- terminal vs shell
+- prompt
+- command
+- option
+- argument
+- exit status
+- command history
+- tab completion
+- keyboard interruption with `Ctrl+C`
+- difference between ordinary user and root
+- what `sudo` does at a basic level
+
+General command form:
+
+```text
+command [options] [arguments]
+```
+
+Example:
+
+```bash
+ls -lah /var/log
+```
+
+Breakdown:
+
+```text
+ls          command
+-l          long listing
+-a          include hidden entries
+-h          human-readable sizes
+/var/log    path argument
+```
+
+### Mandatory basic commands
+
+Learn and use, not merely recognize:
+
+```bash
+pwd
+ls
+cd
+clear
+mkdir
+rmdir
+touch
+cp
+mv
+rm
+cat
+less
+nano
+head
+tail
+grep
+cut
+find
+file
+stat
+echo
+printf
+whoami
+id
+history
+man
+which
+whereis
+type
+```
+
+### Nano basics
+
+The learner must be able to open, edit, save, search, and exit a file using Nano.
+
+Required shortcuts:
+
+```text
+Ctrl+O   write/save
+Enter    confirm filename
+Ctrl+X   exit
+Ctrl+W   search
+Ctrl+K   cut line
+Ctrl+U   paste line
+Alt+U    undo
+```
+
+Understand Nano notation:
+
+```text
+^O = Ctrl+O
+^X = Ctrl+X
+```
+
+### Paths and navigation
+
+Understand and practice:
+
+```text
+/      filesystem root
+~      current user's home
+.      current directory
+..     parent directory
+-      previous directory in common cd usage
+```
+
+Required exercises:
+
+- navigate using absolute paths
+- navigate using relative paths
+- move to parent directory
+- return to home directory
+- identify current directory with `pwd`
+- inspect hidden files with `ls -a`
+
+### Files and directories
+
+Required tasks:
+
+- create directories with `mkdir`
+- create empty files with `touch`
+- copy files and directories
+- move files
+- rename files using `mv`
+- delete files
+- delete directories safely
+- inspect file type
+- inspect file metadata
+
+Safety rule:
+
+Do not use destructive recursive commands such as `rm -rf` until their behavior is understood.
+
+### Reading and editing text
+
+Practice:
+
+```bash
+cat
+less
+head
+tail
+nano
+```
+
+The learner must understand when to use each rather than treating them as interchangeable.
+
+### Search and simple text processing
+
+Practice:
+
+```bash
+grep
+cut
+find
+```
+
+Example to understand rather than memorize:
+
+```bash
+cut -d: -f1 /etc/passwd
+```
+
+Breakdown:
+
+```text
+cut          extract fields/sections
+-d:          use : as delimiter
+-f1          select first field
+/etc/passwd  input file
+```
+
+### Shell symbols
+
+Understand these before more advanced lessons:
+
+```text
+.
+..
+~
+/
+*
+?
+|
+>
+>>
+<
+&
+&&
+;
+$
+```
+
+Topics:
+
+- globbing with `*` and `?`
+- pipe `|`
+- stdout redirection with `>`
+- append with `>>`
+- stdin redirection with `<`
+- basic command chaining with `&&`
+- background execution with `&`
+- variable expansion with `# Linux Server Engineering — Project & Training Log
+
+> Canonical cumulative log for the Linux Server Engineering learning track.
+>
+> Repository: https://github.com/Javac-g/LinuxServer
+>
+> Started: 2026-11-29
+>
+> Primary lab target: Ubuntu 24.04 LTS on DigitalOcean
+>
+> Rule: this file is cumulative. Do not replace history with a short summary. New decisions, completed work, incidents, discoveries, and TODO changes should be appended or reconciled into the relevant sections.
+
+---
+
+## 1. Mission
+
+Build practical, production-oriented Linux server administration skill from first principles through a real cloud lab.
+
+The goal is not to memorize shell commands. The goal is to become capable of provisioning, securing, operating, observing, diagnosing, repairing, backing up, restoring, and deploying applications on Linux servers with confidence.
+
+The learning track should connect directly to backend engineering and DevOps work, especially:
+
+- Java 21
+- Spring Boot
+- PostgreSQL
+- Nginx
+- Docker
+- Git/GitHub
+- CI/CD
+- Prometheus
+- Grafana
+- AWS/cloud concepts
+- Kubernetes
+- production security
+
+The end state is the ability to operate production-like infrastructure rather than merely follow tutorials.
+
+---
+
+## 2. Core Learning Model
+
+Each module is considered complete only when all five parts are done:
+
+1. **Theory** — understand the mechanism and terminology.
+2. **Hands-on task** — perform the operation manually.
+3. **Server implementation** — apply it on the real DigitalOcean lab.
+4. **Troubleshooting test** — diagnose a deliberately introduced fault.
+5. **Review** — explain what happened, why, and how to verify it.
+
+Learning loop:
+
+```text
+Understand
+   ↓
+Implement
+   ↓
+Inspect
+   ↓
+Break
+   ↓
+Diagnose
+   ↓
+Repair
+   ↓
+Document
+```
+
+No topic should be marked complete merely because a tutorial was read or a command was copied successfully.
+
+---
+
+## 3. Lab Philosophy
+
+The training server is a disposable learning environment and must remain separate from Pines Digital production infrastructure.
+
+### Initial lab
+
+Recommended starting configuration:
+
+```text
+Provider:     DigitalOcean
+OS:           Ubuntu 24.04 LTS
+Role:         Linux laboratory
+CPU:          2 vCPU
+RAM:          2–4 GB
+Administration: SSH
+```
+
+### Do not install initially
+
+- cPanel
+- Plesk
+- Webmin
+- other server-control panels
+- Docker as the first abstraction layer
+
+The early stages should expose the actual Linux primitives:
+
+```text
+process
+user
+group
+filesystem
+permissions
+socket
+port
+systemd
+log
+network interface
+route
+firewall
+service
+```
+
+Docker is introduced only after these concepts are understood directly on the host.
+
+---
+
+## 4. Operating Rules
+
+### Safety
+
+- Never perform destructive experiments on Pines Digital production.
+- Keep at least one active SSH session open when testing SSH configuration changes.
+- Validate configuration before reload where supported.
+- Use DigitalOcean console/recovery access as a fallback when deliberately testing failures.
+- Take snapshots before high-risk storage, boot, firewall, or recovery exercises when appropriate.
+- Do not expose PostgreSQL publicly unless an exercise explicitly requires a controlled test.
+- Never use `chmod 777` as a generic fix.
+- Avoid routinely running application services as root.
+- Prefer least privilege.
+
+### Documentation
+
+For every significant exercise, record:
+
+- objective
+- commands used
+- relevant file paths
+- expected result
+- actual result
+- verification command
+- failure mode, if any
+- root cause
+- repair
+- lesson learned
+
+### Progress statuses
+
+Use:
+
+- **To verify**
+- **Implemented**
+- **Implementing next**
+- **TODO**
+
+---
+
+## 5. Canonical Repository Structure
+
+Planned structure:
+
+```text
+LinuxServer/
+├── README.md
+├── LINUX_SERVER_PROJECT_LOG.md
+├── docs/
+│   ├── theory/
+│   ├── labs/
+│   ├── incidents/
+│   ├── commands/
+│   └── architecture/
+├── scripts/
+├── systemd/
+├── nginx/
+├── monitoring/
+├── docker/
+├── postgres/
+└── backups/
+```
+
+The project log remains the source of truth for cumulative progress and decisions.
+
+---
+
+
+
+### Help and self-sufficiency
+
+The learner must become comfortable using:
+
+```bash
+man <command>
+<command> --help
+type <command>
+which <command>
+```
+
+The goal is not memorizing every flag. The goal is knowing how to discover syntax independently.
+
+### Required practice workspace
+
+Create and use:
+
+```text
+~/linux-training/
+├── documents/
+├── logs/
+└── test/
+```
+
+Use this workspace to practice:
+
+- navigation
+- file creation
+- copying
+- moving
+- renaming
+- deletion
+- editing
+- searching
+- filtering text
+- redirection
+- piping
+
+### Completion criteria
+
+Level 0 is complete only when the learner can, without being given every command:
+
+1. Navigate to a requested directory.
+2. Create a directory tree.
+3. Create and edit a text file in Nano.
+4. Save and exit Nano correctly.
+5. Copy, rename, move, and delete files.
+6. Read a file using both `cat` and `less`.
+7. Display the first or last lines of a file.
+8. Search for text with `grep`.
+9. Extract a simple field with `cut`.
+10. Find a file with `find`.
+11. Use `man` or `--help` to discover a command option.
+12. Explain what `|`, `>`, and `>>` do.
+13. Explain the difference between an absolute and relative path.
+14. Explain `/`, `~`, `.`, and `..`.
+15. Recognize a dangerous destructive command and stop before executing it blindly.
+
+### Learning rule
+
+Do not accelerate past this level merely because a later server task is more interesting.
+
+The learner must first become comfortable enough with the terminal that later lessons in permissions, systemd, networking, Nginx, PostgreSQL, Docker, and troubleshooting are understandable rather than copied mechanically.
+
+---
+
 ## Level 1 — CLI and Filesystem Fundamentals
 
 ### Theory
@@ -1643,6 +2140,7 @@ The first real implementation sequence should be:
 
 ## Core curriculum TODO
 
+- [ ] Level 0 — absolute Linux fundamentals (mandatory prerequisite)
 - [ ] Level 1 — CLI and filesystem
 - [ ] Level 2 — users/groups/permissions/ACLs
 - [ ] Level 3 — processes/signals/jobs
@@ -1698,6 +2196,27 @@ The first real implementation sequence should be:
 ---
 
 # 15. Progress Log
+
+## 2026-11-29 — Curriculum updated for absolute beginner starting point
+
+### Implemented
+
+- Added mandatory **Level 0 — Absolute Linux Fundamentals**.
+- Training now explicitly assumes zero prior Linux knowledge.
+- Added Windows-to-Linux orientation for a learner with long-term Windows experience.
+- Added terminal/shell syntax fundamentals before server administration.
+- Added required beginner commands including `nano`, `cut`, `touch`, `grep`, `find`, `less`, `head`, `tail`, `file`, `stat`, and help tools.
+- Added Nano editing shortcuts and notation.
+- Added shell-symbol training for pipes, redirection, globbing, chaining, background execution, and variables.
+- Added a dedicated `~/linux-training/` practice workspace.
+- Added explicit Level 0 completion criteria.
+- Level 1 and all later server-engineering modules are now gated behind Level 0 proficiency.
+
+### Implementing next
+
+Begin Level 0 on the DigitalOcean Ubuntu 24.04 lab and practice terminal navigation, file operations, Nano, help systems, and basic text processing before proceeding to the existing server-administration curriculum.
+
+---
 
 ## 2026-11-29 — Repository initialization
 
