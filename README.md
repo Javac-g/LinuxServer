@@ -36,3 +36,15 @@ Review
 ```
 
 This repository is a learning lab. Destructive experiments must remain separate from Pines Digital production infrastructure.
+
+
+## Start here — Level 0
+
+The course now begins from zero Linux knowledge.
+
+1. [Lesson 00-01 — Terminal, shell, paths, and navigation](./docs/theory/00-01-terminal-shell-paths.md)
+   - [Lab 00-01 — Navigation and first commands](./docs/labs/00-01-navigation.md)
+2. [Lesson 00-02 — Files, directories, and Nano](./docs/theory/00-02-files-nano.md)
+   - [Lab 00-02 — Files and Nano](./docs/labs/00-02-files-nano.md)
+
+Do not skip directly to server administration. Complete the theory, lab tasks, verification challenge, and questions for each module.
