@@ -2545,3 +2545,165 @@ The final goal is not "I know Linux commands."
 The final goal is:
 
 > **I can operate, diagnose, secure, and recover a Linux server that runs real backend systems.**
+
+
+---
+
+# 17. 2026-11-30 — Advanced Linux Networking & Traffic Routing Expansion
+
+This entry is appended intentionally. Previous curriculum/history remains unchanged.
+
+## New permanent objective
+
+The LinuxServer program is expanded beyond Linux administration into deep Linux networking proficiency.
+
+The learner's target is professional-level systems/networking fluency: understanding and controlling packet paths, routing, forwarding, NAT, proxies, tunnels, VPNs, bastions, cloud networking, container networking, and multi-server traffic flows in owned or authorized environments.
+
+This explicitly includes the ability to understand and safely build lab architectures such as:
+
+```text
+Client
+  ↓
+Server A
+  ↓
+reverse proxy / route / tunnel
+  ↓
+Server B
+  ↓
+Application
+```
+
+and:
+
+```text
+Internet
+   ↓
+Cloudflare / Load Balancer
+   ↓
+Server A ───── Server B
+      \         /
+       \       /
+      PostgreSQL
+```
+
+## Added advanced networking scope
+
+Permanent curriculum additions now include:
+
+- `ip addr`
+- `ip link`
+- `ip route`
+- `ip rule`
+- `ss`
+- `tcpdump`
+- Wireshark
+- `traceroute`
+- `tracepath`
+- `dig`
+- `nc`
+- `nft`
+- `sysctl`
+- Linux IP forwarding
+- static routes
+- route metrics
+- longest-prefix match
+- multiple interfaces
+- multiple gateways
+- asymmetric routing concepts
+- policy routing
+- source-based routing
+- SNAT
+- DNAT
+- MASQUERADE
+- port forwarding
+- connection tracking
+- nftables forwarding/filtering/NAT
+- reverse proxies
+- forward proxies
+- SOCKS
+- SSH local forwarding
+- SSH remote forwarding
+- SSH dynamic forwarding
+- bastion/jump hosts
+- WireGuard
+- split tunnel vs full tunnel
+- network namespaces
+- veth pairs
+- Linux bridges
+- routed vs bridged topologies
+- DNS traffic steering concepts
+- L4 vs L7 load balancing
+- DigitalOcean VPC/cloud networking
+- AWS VPC networking later
+- Docker networking
+- Kubernetes networking later
+
+## Multi-server rerouting labs
+
+Future labs must include safe, authorized traffic-routing scenarios:
+
+1. Reverse proxy from Server A to Server B.
+2. Linux host acting as a router between two networks.
+3. Bastion/jump host to a private server.
+4. WireGuard gateway into a private network.
+5. DNAT/port-forwarding through a gateway.
+6. Load balancing between multiple backends.
+7. Network namespace labs simulating multi-host environments locally.
+
+For each scenario, the learner must document:
+
+- source;
+- destination;
+- interfaces;
+- routes;
+- gateway;
+- listening sockets;
+- firewall behavior;
+- NAT behavior;
+- proxy/tunnel behavior;
+- return path;
+- verification evidence.
+
+## Troubleshooting standard
+
+The learner should become able to systematically answer:
+
+- Why is traffic reaching one server but not another?
+- Which interface is being used?
+- Which route wins?
+- Is NAT involved?
+- Is the application bound to loopback or all interfaces?
+- Is a firewall dropping the traffic?
+- Is DNS pointing to the wrong endpoint?
+- Is a reverse proxy forwarding correctly?
+- Is an SSH tunnel listening on the expected side?
+- Does the return route exist?
+- What does packet capture show?
+
+The expected troubleshooting approach is evidence-driven, not random configuration changes.
+
+## Repository artifact
+
+A dedicated curriculum document is added at:
+
+`docs/theory/advanced-networking-routing-track.md`
+
+This becomes the canonical expansion plan for advanced Linux networking and traffic routing.
+
+## Security boundary
+
+All traffic manipulation, rerouting, tunneling, VPN, NAT, packet capture, and network experimentation is scoped to:
+
+- systems owned by the learner;
+- the DigitalOcean training environment;
+- local network namespaces/VMs/containers;
+- explicitly authorized systems and networks.
+
+The goal is deep professional infrastructure and security-engineering competence.
+
+## Updated definition of success
+
+In addition to the existing Linux Server Engineering definition of success, the learner should eventually be able to:
+
+> Inspect a Linux host and network path, determine exactly how packets are expected to travel, identify why the actual path differs, safely modify routing/forwarding/proxy/tunnel behavior in an authorized environment, and prove the result through routing tables, socket state, logs, and packet capture.
+
