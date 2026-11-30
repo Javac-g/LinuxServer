@@ -1830,6 +1830,229 @@ After the core server track is strong, deepen understanding of:
 
 ---
 
+
+## Remote Access Mastery — Permanent Requirement
+
+When the course reaches server-side Linux and SSH, the learner must become comfortable connecting to and managing Linux systems through **multiple legitimate access methods**, not just one terminal command.
+
+The goal is operational flexibility: if one access path fails or a different workstation/device is used, the learner should still know how to connect, transfer files, troubleshoot authentication, and recover access safely.
+
+### Required access methods
+
+#### Native command-line clients
+
+Learn and practice:
+
+- Linux OpenSSH client
+- macOS OpenSSH client
+- Windows OpenSSH client
+- WSL SSH
+- PowerShell SSH
+
+Core commands:
+
+```bash
+ssh
+scp
+sftp
+rsync
+ssh-keygen
+ssh-add
+ssh-agent
+ssh-keyscan
+```
+
+### GUI and desktop clients
+
+Practice at least representative tools from these categories:
+
+- PuTTY
+- MobaXterm
+- Termius
+- WinSCP
+- VS Code Remote - SSH
+- JetBrains Gateway / remote development where appropriate
+
+The goal is not dependency on a particular application. The learner should understand what protocol and credentials the application is using underneath.
+
+### Mobile access
+
+Learn safe mobile access concepts and practice with a reputable SSH client where useful.
+
+Topics:
+
+- importing or generating SSH keys safely
+- passphrase-protected keys
+- avoiding insecure key sharing
+- mobile clipboard risks
+- session management
+- emergency administration vs routine administration
+
+### File transfer methods
+
+Understand and practice:
+
+- SCP
+- SFTP
+- rsync over SSH
+- WinSCP/SFTP GUI workflows
+
+The learner must understand when each is appropriate.
+
+### SSH configuration
+
+Learn:
+
+```text
+~/.ssh/config
+```
+
+Including:
+
+- Host aliases
+- HostName
+- User
+- Port
+- IdentityFile
+- IdentitiesOnly
+- ServerAliveInterval
+- ProxyJump
+
+Example concept:
+
+```text
+ssh linux-lab
+```
+
+instead of repeatedly typing a long command.
+
+### SSH agent and keys
+
+Understand:
+
+- private key
+- public key
+- passphrase
+- ssh-agent
+- ssh-add
+- multiple keys
+- selecting the correct identity
+- key permissions
+- authorized_keys
+- known_hosts
+- host fingerprints
+- key rotation
+- revocation/removal
+
+### Jump hosts and bastions
+
+Learn authorized infrastructure patterns:
+
+```text
+local machine
+    ↓
+bastion / jump host
+    ↓
+private server
+```
+
+Practice:
+
+```bash
+ssh -J
+```
+
+and `ProxyJump` in SSH config.
+
+### SSH tunneling
+
+Understand and practice legitimate administrative use of:
+
+- local port forwarding
+- remote port forwarding
+- dynamic SOCKS forwarding
+
+Core forms:
+
+```bash
+ssh -L
+ssh -R
+ssh -D
+```
+
+Training must emphasize what traffic is being forwarded, which side listens, and the security implications.
+
+### Persistent terminal sessions
+
+Learn:
+
+- tmux
+- screen concepts
+
+Goal:
+
+- survive disconnects;
+- resume work safely;
+- keep long-running administrative sessions manageable.
+
+### Alternative/recovery access
+
+Understand provider-side recovery paths such as:
+
+- DigitalOcean web console
+- recovery console
+- rescue/recovery mode where available
+- resetting/replacing SSH keys through authorized provider controls
+- snapshot/restore workflows
+
+The learner should know how to recover when ordinary SSH is unavailable.
+
+### SSH troubleshooting
+
+Be able to diagnose:
+
+```text
+Connection timed out
+Connection refused
+Permission denied (publickey)
+Host key verification failed
+Too many authentication failures
+No route to host
+REMOTE HOST IDENTIFICATION HAS CHANGED
+```
+
+Use tools such as:
+
+```bash
+ssh -v
+ssh -vv
+ssh -vvv
+ss
+journalctl
+systemctl
+ufw
+ip
+ping
+traceroute
+nc
+```
+
+### Security standard
+
+Remote access training is strictly for systems the learner owns or is authorized to administer.
+
+The professional objective is:
+
+> Be capable of administering and troubleshooting Linux systems from almost any normal client environment while understanding the underlying SSH protocol, authentication model, network path, and security controls.
+
+The target is not merely "I can SSH into my server."
+
+The target is:
+
+> **I understand remote Linux access deeply enough to connect, transfer, tunnel, recover, and troubleshoot safely across terminal, GUI, desktop, mobile, and cloud-console workflows.**
+
+---
+
 # 7. Cloud Learning Progression
 
 The recommended progression is:
@@ -2147,7 +2370,7 @@ The first real implementation sequence should be:
 - [ ] Level 4 — systemd
 - [ ] Level 5 — storage/filesystems/mounts
 - [ ] Level 6 — networking
-- [ ] Level 7 — SSH
+- [ ] Level 7 — SSH (full remote-access mastery: CLI, GUI, mobile, transfer, config, agents, tunnels, jump hosts, recovery)
 - [ ] Level 8 — firewalling
 - [ ] Level 9 — Nginx
 - [ ] Level 10 — TLS
@@ -2196,6 +2419,29 @@ The first real implementation sequence should be:
 ---
 
 # 15. Progress Log
+
+## 2026-11-30 — Remote access mastery requirement added
+
+### Implemented
+
+- Added a permanent Remote Access Mastery requirement for the server-side Linux track.
+- Curriculum now requires OpenSSH from Linux, macOS, Windows, WSL, and PowerShell.
+- Added GUI/desktop client coverage including PuTTY, MobaXterm, Termius, WinSCP, VS Code Remote SSH, and remote-development concepts.
+- Added mobile SSH access and key-safety topics.
+- Added SCP, SFTP, and rsync-over-SSH practice.
+- Added `~/.ssh/config`, host aliases, multiple identities, `ssh-agent`, fingerprints, and key lifecycle management.
+- Added bastion/jump-host patterns with `ProxyJump` / `ssh -J`.
+- Added local, remote, and dynamic SSH forwarding.
+- Added tmux/screen for resilient remote sessions.
+- Added DigitalOcean console/recovery access as a required fallback path.
+- Added detailed SSH failure diagnosis using verbose SSH, networking tools, firewall inspection, and service logs.
+- Explicitly scoped security training to owned/authorized environments.
+
+### Goal
+
+Reach professional Linux/security administration competence: understand not only how to connect, but why a connection works or fails, how authentication is selected, how traffic is forwarded, and how to recover safely when normal SSH access is unavailable.
+
+---
 
 ## 2026-11-29 — First Level 0 lessons and labs created
 
