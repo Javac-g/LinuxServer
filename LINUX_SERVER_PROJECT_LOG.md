@@ -2714,3 +2714,10 @@ In addition to the existing Linux Server Engineering definition of success, the 
 # 2026-12-24 — Local Servers, Application Runtimes & Service Hosting
 
 Permanent curriculum expansion; prior content retained verbatim. After Level 0, learn how to launch, inspect, stop, troubleshoot and deploy local and remote application servers across Python, Node.js/npm, Java/Spring, PHP, .NET, Go, Rust, Ruby, Deno, Bun, Elixir, C/C++, static generators, Nginx, Apache and Docker. Include ports, binding, HTTP, project startup discovery, development vs production, process management and safe SSH forwarding. Dedicated roadmap: [Local Servers & Application Runtimes](docs/theory/local-servers-application-runtimes-track.md). Status: planned; labs not yet completed. Global TODO addition: complete this track after beginner prerequisites and revisit during service deployment.
+
+
+---
+
+# 2026-12-24 — Level 0 Lesson/Lab 00-03 added
+
+Appended only; prior content retained. Added [theory](docs/theory/00-03-text-processing.md) and [lab](docs/labs/00-03-text-processing.md) covering echo, printf, head, tail, grep, cut, sort, uniq, wc, find, tee, standard streams, pipes, redirection and basic exit status. Eleven safe exercises use a synthetic log, including live monitoring and an independent verification challenge. README entry appended. Status: materials ready; learner completion not verified. Next action: finish 00-01 and 00-02 before 00-03.
