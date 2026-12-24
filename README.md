@@ -48,3 +48,8 @@ The course now begins from zero Linux knowledge.
    - [Lab 00-02 — Files and Nano](./docs/labs/00-02-files-nano.md)
 
 Do not skip directly to server administration. Complete the theory, lab tasks, verification challenge, and questions for each module.
+
+
+### Next Level 0 module
+
+3. [Lesson 00-03 — Text Processing](docs/theory/00-03-text-processing.md) · [Lab 00-03](docs/labs/00-03-text-processing.md)
