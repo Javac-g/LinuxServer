@@ -53,3 +53,6 @@ Do not skip directly to server administration. Complete the theory, lab tasks, v
 ### Next Level 0 module
 
 3. [Lesson 00-03 — Text Processing](docs/theory/00-03-text-processing.md) · [Lab 00-03](docs/labs/00-03-text-processing.md)
+
+
+4. [Lesson 00-04 — Bash Fundamentals](docs/theory/00-04-bash-fundamentals.md) · [Lab 00-04](docs/labs/00-04-bash-fundamentals.md)
