@@ -2721,3 +2721,10 @@ Permanent curriculum expansion; prior content retained verbatim. After Level 0, 
 # 2026-12-24 — Level 0 Lesson/Lab 00-03 added
 
 Appended only; prior content retained. Added [theory](docs/theory/00-03-text-processing.md) and [lab](docs/labs/00-03-text-processing.md) covering echo, printf, head, tail, grep, cut, sort, uniq, wc, find, tee, standard streams, pipes, redirection and basic exit status. Eleven safe exercises use a synthetic log, including live monitoring and an independent verification challenge. README entry appended. Status: materials ready; learner completion not verified. Next action: finish 00-01 and 00-02 before 00-03.
+
+
+---
+
+# 2026-12-24 — Level 0 Lesson/Lab 00-04 added
+
+Append-only update. Added [Bash fundamentals theory](docs/theory/00-04-bash-fundamentals.md) and [lab](docs/labs/00-04-bash-fundamentals.md): command discovery, PATH, variables, quoting, globbing, exit status, chaining, exported environment, child shells, command substitution and first Bash script. Ten exercises and independent challenge; README link appended. Materials ready; learner completion not verified. Next proposed module: Linux filesystem architecture.
