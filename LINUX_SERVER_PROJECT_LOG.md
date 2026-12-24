@@ -2707,3 +2707,10 @@ In addition to the existing Linux Server Engineering definition of success, the 
 
 > Inspect a Linux host and network path, determine exactly how packets are expected to travel, identify why the actual path differs, safely modify routing/forwarding/proxy/tunnel behavior in an authorized environment, and prove the result through routing tables, socket state, logs, and packet capture.
 
+
+
+---
+
+# 2026-12-24 — Local Servers, Application Runtimes & Service Hosting
+
+Permanent curriculum expansion; prior content retained verbatim. After Level 0, learn how to launch, inspect, stop, troubleshoot and deploy local and remote application servers across Python, Node.js/npm, Java/Spring, PHP, .NET, Go, Rust, Ruby, Deno, Bun, Elixir, C/C++, static generators, Nginx, Apache and Docker. Include ports, binding, HTTP, project startup discovery, development vs production, process management and safe SSH forwarding. Dedicated roadmap: [Local Servers & Application Runtimes](docs/theory/local-servers-application-runtimes-track.md). Status: planned; labs not yet completed. Global TODO addition: complete this track after beginner prerequisites and revisit during service deployment.
